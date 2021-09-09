@@ -6,29 +6,56 @@ function move {
         echo "Not enough arguments! Proper use: move source destination"
         return
     fi
-
-    # Store arguments
-    argv=( "$@" )
     
     # Check if source path exists
-    if [ ! -d "${argv[1]}" ];
+    if [ ! -d "$1" ];
     then
-        echo "Source path does not exist! Proper use: move source destination"
+        echo "Source path does not exist!"
         return
     fi
     
     # Store source dir listing
-    src=$(ls ${argv[1]})
+    src=$(ls $1)
 
     # Check if destination path exists
-    if [ ! -d "${argv[2]}" ];
+    if [ ! -d "$2" ];
     then
-        echo "Destination path does not exist! Proper use: move source destination"
+        echo "Destination path does not exist!"
         return
     fi
 
-    for s in $src; do
-        echo "$s"
-        echo "${argv[1]}/$s"
+    files=$(ls $1)
+
+    # Move the files
+    for file in $files; do
+        mv "$1/${file}" "$2/${file}"
     done
+}
+
+function track {
+    # If environment variable LOGFILE is not set, set it
+    if [ -z "$LOGFILE" ];
+    then
+        export LOGFILE=~/.local/share/.timer_logfile
+    fi
+
+    # Handle 
+    case $1 in
+        start)
+            echo "Starting..."
+            if [ -z $2 ];
+            then
+                echo "Starting a tracker requires a label! Proper use: track start [label]"
+            fi
+            ;;
+        stop)
+            echo $(date +"%a %b %d %H:%M:%S %Z %Y") >> ${LOGFILE}
+            ;;
+        status)
+            echo "Statusing..."
+            ;;
+        *)
+            echo "No valid operation provided..."
+            ;;
+    esac
 }
