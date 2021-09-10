@@ -1,38 +1,86 @@
 
 # README.md Assignment2 
 
-## Task 2.x
+## Task 2.1
 
 ### Prerequisites
 
-If the user needs to install something or run something before using your code, let them know here.
+This command needs no further tools than bash and the standard Unix file 
+handling commands.
 
 ### Functionality
 
-Here you can name or list the functionalities your scripts
-
+Move all files from a directory to another
 
 ### Missing Functionality
 
-Here you can name limitations.
+Specifying file types is not supported, and the program will always move all
+files in the directory.
 
 ### Usage
 
-Here you can explain how to use the code, e.g.
-
-
-To do "A" the user needs to run the following command
+To move files, do
 
 ```bash
-commmand1 arguments 
+move source destination 
 ```
 
-To do "B" the user needs to run the following command
+## Task 2.2
+ 
+### Prerequisites
+
+GNU date
+
+### Functionality
+
+Track tasks by start and end date, and log this information to a file
+
+### Missing Functionality
+
+Multiple tasks may not be tracked simultaniously.
+Changing the label of a started task is not supported.
+
+### Usage
+
+To start tracking a task with label LABEL, use
 
 ```bash
-commmand2 arguments 
+track start LABEL 
 ```
-## Task 2.y
-.
-.
-.
+
+To stop tracking the currently tracked task, use
+
+```bash
+track stop
+```
+
+To see if a task is being tracked, and if so see its label, use
+
+```bash
+track status
+```
+
+## Task 2.3
+
+
+### Prerequisites
+
+GNU date
+
+### Functionality
+
+View time elapsed for each task that has been tracked
+
+### Missing Functionality
+
+Reading of log file
+Calculating elapsed time
+Handelig multiple entries with same label
+
+### Usage
+
+To show stats for a task with label LABEL, use
+
+```bash
+track log LABEL 
+```
