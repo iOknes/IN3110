@@ -74,6 +74,10 @@ function track {
                 echo "You are currently tracking $TRACKER_RUNNING."
             fi
             ;;
+        
+        log)
+            
+            ;;
 
         *)
             echo "$1 not a recognized action for track."
