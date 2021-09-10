@@ -76,7 +76,20 @@ function track {
             ;;
         
         log)
-            
+            if [[ -z $2 ]];
+            then
+                echo "track log requires you specify a label."
+                echo "Proper use: track log LABEL"
+            else
+                log_entry=$(cat $LOGFILE | grep $2 -A 1 -B 1)
+                if [$log_entry == ""];
+                then
+                    echo "No tracked activity with that label found."
+                    return
+                fi
+                start_entry=
+                date --date "" "%s"
+            fi
             ;;
 
         *)
