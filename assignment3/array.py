@@ -145,7 +145,22 @@ class Array:
             Array: a new array with every element multiplied with `other`.
 
         """
-        pass
+        if isinstance(other, (int, float)):
+            for i, val in enumerate(self._values):
+                sum_array = self._values.copy()
+                for i, val in enumerate(sum_array):
+                    sum_array[i] *= other
+            return Array(self._shape, *sum_array)
+        elif isinstance(other, Array):
+            if self._shape == other._shape:
+                sum_array = self._values.copy()
+                for i, val in enumerate(sum_array):
+                    sum_array[i] *= other._values[i]
+                return Array(self._shape, *sum_array)
+            else:
+                return NotImplemented
+        else:
+            return NotImplemented
 
     def __rmul__(self, other):
         """Element-wise multiplies this Array with a number or array.
