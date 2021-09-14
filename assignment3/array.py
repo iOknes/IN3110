@@ -70,7 +70,7 @@ class Array:
         """
         
         # check that the method supports the given arguments (check for data type and shape of array)
-        if isinstance(other, (int, float, bool)):
+        if isinstance(other, (int, float)):
             for i, val in enumerate(self._values):
                 sum_array = self._values.copy()
                 for i, val in enumerate(sum_array):
