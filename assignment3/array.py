@@ -21,6 +21,9 @@ class Array:
             ValueError: If the number of values does not fit with the shape.
         """
         
+        # Store shape for accessing by indexing
+        self._shape = shape
+
         # Check if the values are of valid type
         for i in values:
             if not isinstance(i, (int, float, bool)):
@@ -79,7 +82,7 @@ class Array:
             Array: the sum as a new array.
 
         """
-        pass
+        return self.__add__(other)
 
     def __sub__(self, other):
         """Element-wise subtracts an Array or number from this Array.
@@ -109,7 +112,7 @@ class Array:
             Array: the difference as a new array.
 
         """
-        pass
+        return self.__sub__(other)
 
     def __mul__(self, other):
         """Element-wise multiplies this Array with a number or array.
@@ -188,6 +191,5 @@ class Array:
             float: The value of the smallest element in the array.
 
         """
-        
-        pass
+        return min(self._values)
 
