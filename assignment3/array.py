@@ -54,7 +54,17 @@ class Array:
             str: A string representation of the array.
 
         """
-        pass
+        str_array = ""
+        if len(self._shape) == 1:
+            str_array += str(self._values)
+        elif len(self._shape) == 2:
+            for i in range(self._shape[1]):
+                str_array += str(self._values[self._shape[0] * i:self._shape[0] * (i+1)]) + '\n'
+            # Strip trailing 
+            str_array = str_array.strip()
+        else:
+            str_array = NotImplemented
+        return str_array
 
     def __add__(self, other):
         """Element-wise adds Array with another Array or number.
