@@ -21,6 +21,11 @@ class Array:
             ValueError: If the number of values does not fit with the shape.
         """
         
+        # Check if the elements of shape are int
+        for i in shape:
+            if not isinstance(i, int):
+                raise ValueError("Dimension size in shape must be int!")
+
         # Store shape for accessing by indexing
         self._shape = shape
 
