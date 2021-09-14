@@ -86,8 +86,6 @@ class Array:
                 return NotImplemented
         else:
             return NotImplemented
-        
-        pass
 
     def __radd__(self, other):
         """Element-wise adds Array with another Array or number.
