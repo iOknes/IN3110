@@ -218,7 +218,19 @@ class Array:
 
         """
         
-        pass
+        eq_values = []
+
+        if isinstance(other, (int, float)):
+            for i, val in self._values:
+                eq_values[i] = val == other
+        elif isinstance(other, Array):
+            if self._shape != other._shape:
+                raise ValueError
+            for i, val in other._values:
+                eq_values[i] = val == other[i]
+        else:
+            return TypeError
+        return Array(self._shape, eq_values)
     
 
     def min_element(self):
