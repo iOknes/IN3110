@@ -42,9 +42,10 @@ class Array:
         self._values = list(values)
 
         # Optional: If not all values are of same type, all are converted to floats.
-        array_type = type(values[0])
+        # Store type as attribute for access at runtime
+        self.dtype = type(values[0])
         for i, val in enumerate(self._values):
-            self._values[i] = array_type(val)
+            self._values[i] = self.dtype(val)
   
     def __str__(self):
         """Returns a nicely printable string representation of the array.
