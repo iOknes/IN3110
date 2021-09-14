@@ -1,3 +1,4 @@
+from math import prod
 
 class Array:
 
@@ -21,12 +22,22 @@ class Array:
         """
         
         # Check if the values are of valid type
-        
-        
-        # Optional: If not all values are of same type, all are converted to floats.
-        
-        pass
+        for i in values:
+            if not isinstance(i, (int, float, bool)):
+                raise ValueError("Array elements must be of type int, float or bool!")
 
+        # Check if the number of values works with the shape
+        if not prod(shape) == len(values):
+            raise ValueError("Array must have matching shape and number of values!")
+
+        # Assign values to a private instance attribute
+        self._values = list(values)
+
+        # Optional: If not all values are of same type, all are converted to floats.
+        array_type = type(values[0])
+        for i, val in enumerate(self._values):
+            self._values[i] = array_type(val)
+  
     def __str__(self):
         """Returns a nicely printable string representation of the array.
 
