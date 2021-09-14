@@ -192,7 +192,12 @@ class Array:
             bool: True if the two arrays are equal (identical). False otherwise.
 
         """
-        pass
+        if not isinstance(other, Array):
+            return False
+        elif self._shape != other._shape:
+            return False
+        else:
+            return self._values == other._values
 
     def is_equal(self, other):
         """Compares an Array element-wise with another Array or number.
