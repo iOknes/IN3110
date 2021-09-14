@@ -116,7 +116,7 @@ class Array:
             Array: the difference as a new array.
 
         """
-        pass
+        return self.__add__(-1 * other)
 
     def __rsub__(self, other):
         """Element-wise subtracts this Array from a number or Array.
