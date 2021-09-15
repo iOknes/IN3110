@@ -46,6 +46,33 @@ class Array:
         self.dtype = type(values[0])
         for i, val in enumerate(self._values):
             self._values[i] = self.dtype(val)
+
+    def __getitem__(self, item):
+        """ Returns the item at the provided index.
+        
+        Args:
+            item (tuple)[int]: A tuple representing the index at which 
+
+        Raises:
+            IndexError: If a provided index is out of bound for that dimension.
+
+        Returns:
+            (int|float|bool|Array): The item(s) at the provided index.
+        
+        """
+        if not isinstance(item, (list, tuple)):
+            raise ValueError("Array index must be either list, tuple!")
+    
+        values = self._values.copy()
+        for i, val in enumerate(item):
+            if self._shape[i] <= val:
+                raise IndexError(f"Array index out of range in dimension {i}")
+            values = values[val::self._shape[i]]
+        if len(values) == 1:
+            return values[0]
+        else:
+            return Array(self._shape[len(item):], *values)
+
   
     def __str__(self):
         """Returns a nicely printable string representation of the array.
