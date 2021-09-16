@@ -1,0 +1,40 @@
+from _pytest.fixtures import resolve_fixture_function
+import pytest
+from array import Array
+
+@pytest.mark.parametrize(
+    "array, string", [[Array((4,), 5, 9, 13, 9), "[5, 9, 13, 9]"], [Array((5,), 8, 10, 7, 6, 11), "[8, 10, 6, 11]"]]
+)
+def test_array__str__(array, string):
+    pass
+
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 1, 3, 5, 7), Array((4,), 4, 6, 8, 2), Array((4,), 5, 9, 13, 9)], [Array((5,), 4, 6, 3, 2, 7), 4.0, Array((5,), 8, 10, 7, 6, 11)]]
+)
+def test_array_add(x, y, result):
+    assert x + y == result
+
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 4, 6, 7, 2), Array((4,), 1, 3, 5, 7), Array((4,), 3, 3, 2, -5)], [Array((5,), 7, 6, 3, 2, 7), 4, Array((5,), 3, 2, -1, -2, 3)], [6, Array((4,), 5, 9, 8, 1), Array((4,), 1, -3, -2, 5)]]
+)
+def test_array_sub(x, y, result):
+    assert x - y == result
+
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 1, 3, 5, 7), Array((4,), 4, 6, 8, 2), Array((4,), 4, 18, 40, 14)], [Array((5,), 4, 6, 3, 2, 7), 4, Array((5,), 16, 24, 12, 8, 28)]]
+)
+def test_array_mul(x, y, result):
+    assert x * y == result
+
+@pytest.mark.parametrize(
+    "x, y, eq", [[Array((4,), 1, 3, 5, 7), Array((4,), 4, 6, 8, 2), False], [Array((5,), 8, 6, 7, 2, 11), Array((5,), 8, 6, 7, 2, 11), True]]
+)
+def test_array_eq(x, y, eq):
+    assert (x == y) == eq
+
+def test_array_elementwise_eq():
+    pass
+
+def test_array_min():
+    pass
+
