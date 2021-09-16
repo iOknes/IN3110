@@ -168,7 +168,7 @@ class Array:
             Array: the difference as a new array.
 
         """
-        return self.__sub__(other)
+        return self.__add__(7, -1 * other)
 
     def __mul__(self, other):
         """Element-wise multiplies this Array with a number or array.
