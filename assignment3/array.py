@@ -1,3 +1,4 @@
+import enum
 from math import prod
 
 class Array:
@@ -47,6 +48,7 @@ class Array:
         for i, val in enumerate(self._values):
             self._values[i] = self.dtype(val)
 
+
     def __getitem__(self, item):
         """ Returns the item at the provided index.
         
@@ -61,7 +63,7 @@ class Array:
         
         """
         if not isinstance(item, (list, tuple)):
-            raise ValueError("Array index must be either list, tuple!")
+            raise ValueError("Array index must be either list or tuple!")
     
         values = self._values.copy()
         for i, val in enumerate(item):
@@ -92,6 +94,7 @@ class Array:
         else:
             str_array = NotImplemented
         return str_array
+
 
     def __add__(self, other):
         """Element-wise adds Array with another Array or number.
@@ -125,6 +128,7 @@ class Array:
         else:
             return NotImplemented
 
+
     def __radd__(self, other):
         """Element-wise adds Array with another Array or number.
 
@@ -139,6 +143,7 @@ class Array:
 
         """
         return self.__add__(other)
+
 
     def __sub__(self, other):
         """Element-wise subtracts an Array or number from this Array.
@@ -155,6 +160,7 @@ class Array:
         """
         return self.__add__(-1 * other)
 
+
     def __rsub__(self, other):
         """Element-wise subtracts this Array from a number or Array.
 
@@ -169,6 +175,7 @@ class Array:
 
         """
         return other + -1 * self
+
 
     def __mul__(self, other):
         """Element-wise multiplies this Array with a number or array.
@@ -199,6 +206,7 @@ class Array:
                 return NotImplemented
         else:
             return NotImplemented
+
 
     def __rmul__(self, other):
         """Element-wise multiplies this Array with a number or array.
@@ -236,6 +244,7 @@ class Array:
         else:
             return self._values == other._values
 
+
     def is_equal(self, other):
         """Compares an Array element-wise with another Array or number.
 
@@ -263,11 +272,11 @@ class Array:
         elif isinstance(other, Array):
             if self._shape != other._shape:
                 raise ValueError
-            for i, val in other._values:
-                eq_values[i] = val == other[i]
+            for i, val in enumerate(other._values):
+                eq_values.append(val == self._values[i])
         else:
             return TypeError
-        return Array(self._shape, eq_values)
+        return Array(self._shape, *eq_values)
     
 
     def min_element(self):
