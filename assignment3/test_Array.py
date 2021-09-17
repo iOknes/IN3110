@@ -32,9 +32,39 @@ def test_array_mul(x, y, result):
 def test_array_eq(x, y, eq):
     assert (x == y) == eq
 
-def test_array_elementwise_eq():
+@pytest.mark.parametrize(
+    "x, y, bool_array", [[Array((4,), 4, 6, 7, 2), Array((4,), 4, 18, 40, 14), Array((4,), True, False, False, False)]]
+    
+)
+def test_array_elementwise_eq(x, y, bool_array):
+    assert x.is_equal(y) == bool_array
+
+@pytest.mark.parametrize(
+    "array, min", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+)
+def test_array_min(array, min):
+    assert array.min_element() == min
+
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+)
+def test_array_add_2D():
     pass
 
-def test_array_min():
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+)
+def test_array_sub_2D():
     pass
 
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+)
+def test_array_eq_2D():
+    pass
+
+@pytest.mark.parametrize(
+    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+)
+def test_array_is_equal_2D():
+    pass
