@@ -1,4 +1,3 @@
-from _pytest.fixtures import resolve_fixture_function
 import pytest
 from array import Array
 
