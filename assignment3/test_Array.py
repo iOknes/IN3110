@@ -46,25 +46,25 @@ def test_array_min(array, min):
     assert array.min_element() == min
 
 @pytest.mark.parametrize(
-    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+    "x, y, result", [[Array((3,2), 4, 6, 7, 2, 5, 1), Array((3,2), 4, 1, 9, 3, 5, 7), Array((3,2), 8, 7, 16, 5, 10, 8)]]
 )
-def test_array_add_2D():
-    pass
+def test_array_add_2D(x, y, result):
+    assert x + y == result
 
 @pytest.mark.parametrize(
-    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+    "x, y, result", [[Array((3,2), 4, 6, 7, 2, 5, 1), Array((3,2), 4, 1, 9, 3, 5, 7), Array((3,2), 0, 5, -2, -1, 0, -6)]]
 )
-def test_array_sub_2D():
-    pass
+def test_array_sub_2D(x, y, result):
+    assert x - y == result
 
 @pytest.mark.parametrize(
-    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+    "x, y, result", [[Array((3,2), 4, 6, 7, 2, 5, 1), Array((3,2), 4, 1, 9, 3, 5, 7), False], [Array((3,2), 4, 6, 7, 2, 5, 1), Array((3,2), 4, 6, 7, 2, 5, 1), True], [Array((3,2), 4, 6, 7, 2, 5, 1), Array((2,3), 4, 6, 7, 2, 5, 1), False]]
 )
-def test_array_eq_2D():
-    pass
+def test_array_eq_2D(x, y, result):
+    assert (x == y) == result
 
 @pytest.mark.parametrize(
-    "x, y, result", [[Array((4,), 4, 6, 7, 2), 2], [Array((4,), 4, 18, 40, 14), 4], [Array((4,), 1, -3, -2, 5), -3]]
+    "x, y, result", [[Array((2,2), 4, 6, 7, 2), Array((2,2), 4, 18, 7, 14), Array((2,2), True, False, True, False)]]
 )
-def test_array_is_equal_2D():
-    pass
+def test_array_is_equal_2D(x, y, result):
+    assert x.is_equal(y) == result
