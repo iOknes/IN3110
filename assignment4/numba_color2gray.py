@@ -18,9 +18,7 @@ def grayscale_filter(image):
     # The weights for grayscaling the image, in BGR format
     # They've been moved in to the function as numba does not allow for global lists
     bgr_weights = [0.07, 0.21, 0.72]
-
-    shape = (len(image), len(image[0]))
-    output = [([0] * shape[1]).copy() for i in range(shape[0])]
+    output = [([0] * len(image[0])).copy() for i in range(len(image))]
     
     for w, H in enumerate(image):
         for h, C in enumerate(H):
