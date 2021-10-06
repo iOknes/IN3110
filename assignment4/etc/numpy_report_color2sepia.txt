@@ -1,0 +1,4 @@
+Timing: numpy_color2gray
+Average runtime running numpy_color2gray after 3 runs: 0.002283 s
+Average runtime running of numpy_color2gray is 2392.362214 times faster than python_color2gray
+Timing performed using: (400, 600, 3)
