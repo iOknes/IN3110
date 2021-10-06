@@ -6,15 +6,18 @@ from timeit import timeit
 import python_color2sepia, numpy_color2sepia
 
 """
-Create a grayscale image from a 3 dimensional iterable of RGB values
+Create a sepia image from a 3 dimensional iterable of RGB values using pure
+Python, but JIT-compiled with Numba
 Arguments:
 image: 3D array- or list-like of shape (height, width, colour_channel)
 
 Returns:
-2D list of shape (height, width) containing grayscale values for the image
+3D list of same shape as "image" argument containing sepia values for the image
 """
 @jit(nopython=True)
 def sepia_filter(image):
+    # The matrix for creating a sepia verison of an image, in RGB format
+    # Moved inside the function as Numba does not support global lists
     sepia_matrix = [[ 0.393 , 0.769 , 0.189] , [ 0.349 , 0.686 , 0.168] ,[ 0.272 , 0.534 , 0.131]]
     output = [[[0,0,0] for j in range(len(image[0]))].copy() for i in range(len(image))]
     
