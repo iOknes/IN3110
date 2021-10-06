@@ -4,6 +4,15 @@ from timeit import timeit
 
 sepia_matrix = [[ 0.393 , 0.769 , 0.189] , [ 0.349 , 0.686 , 0.168] ,[ 0.272 , 0.534 , 0.131]]
 
+"""
+Create a sepia image from a 3 dimensional iterable of RGB values using pure
+Python
+Arguments:
+image: 3D array- or list-like of shape (height, width, colour_channel)
+
+Returns:
+3D list of same shape as "image" argument containing sepia values for the image
+"""
 def sepia_filter(image):
     output = [[[0,0,0] for j in range(len(image[0]))].copy() for i in range(len(image))]
     

@@ -8,7 +8,8 @@ import python_color2gray
 bgr_weights = np.array([0.07, 0.21, 0.72])
 
 """
-Create a grayscale image from a 3 dimensional iterable of RGB values
+Create a grayscale image from a 3 dimensional iterable of RGB values using numpy
+vectorized functions
 Arguments:
 image: 3D array- or list-like of shape (height, width, colour_channel)
 
@@ -16,6 +17,7 @@ Returns:
 2D list of shape (height, width) containing grayscale values for the image
 """
 def grayscale_filter(image):
+    # The gray scale will simply 
     return np.sum(image * bgr_weights, axis=2)
 
 if __name__ == "__main__":
