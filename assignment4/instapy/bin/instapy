@@ -44,6 +44,6 @@ if __name__ == "__main__":
 
     if args.runtime:
         selected_filter = grayscale_filter if args.gray else sepia_filter
-        time = timeit(lambda: grayscale_filter(img, implementation=args.implement), number=3)
+        time = timeit.timeit(lambda: grayscale_filter(img, implementation=args.implement), number=3)
         runtime = time / 3
         print(f"Average time over 3 runs: {runtime}")
