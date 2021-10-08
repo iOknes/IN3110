@@ -3,12 +3,7 @@ import os, sys, timeit
 from cv2 import imread, imwrite, resize, INTER_AREA
 from argparse import ArgumentParser
 
-# Import functions from src
-currentdir = os.path.dirname(os.path.realpath(__file__))
-parentdir = os.path.dirname(currentdir)
-sys.path.append(parentdir)
-
-from src.instapy.__init__ import grayscale_filter, sepia_filter
+from instapy import grayscale_filter, sepia_filter
 
 if __name__ == "__main__":
     ap = ArgumentParser(description="Parser for running instapy from a CLI")
@@ -26,15 +21,18 @@ if __name__ == "__main__":
 
     img = imread(args.file)
 
-    width = int(img.shape[1] * args.scale / 100)
-    height = int(img.shape[0] * args.scale / 100)
+    try:
+        width = int(img.shape[1] * args.scale)
+        height = int(img.shape[0] * args.scale)
+    except AttributeError:
+        raise FileNotFoundError(f"File {args.file} not succesfully read by Open-CV")
     dim = (width, height)
     img = resize(img, dim, interpolation = INTER_AREA)
 
     if args.gray:
-        grayscale_filter(img, implementation=args.implement)
+        img = grayscale_filter(img, implementation=args.implement)
     elif args.sepia:
-        sepia_filter(img, levle=args.sepia_level, implementation=args.implement)
+        img = sepia_filter(img, level=args.sepia_level, implementation=args.implement)
     elif not (args.gray + args.sepia):
         raise RuntimeError("A filter must be specified! Please use either --gray or --sepia")
 

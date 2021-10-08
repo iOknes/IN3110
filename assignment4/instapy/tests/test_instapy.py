@@ -1,6 +1,6 @@
 import os, sys
 import numpy as np
-from cv2 import exp, imread, imwrite
+from cv2 import imread, imwrite
 
 # Import functions to test from parent dir
 currentdir = os.path.dirname(os.path.realpath(__file__))
@@ -9,6 +9,9 @@ sys.path.append(parentdir)
 
 from src.instapy.__init__ import *
 
+"""
+Run tests for all implementations of the grayscale filter
+"""
 def test_instapy_grayscale_filters():
     img = np.random.randint(0, 255, size=(32, 32, 3))
     
@@ -32,6 +35,9 @@ def test_instapy_grayscale_filters():
     assert np.all(nb_read[h, w] == nb_read[h, w, 0])
     assert np.all(py_read[h, w] == py_read[h, w, 0])
 
+"""
+Run tests for all implementations of the sepia filter
+"""
 def test_instapy_sepia_filters():
     img = np.random.randint(0, 255, size=(32, 32, 3))
     sepia_matrix = np.array([[ 0.393 , 0.769 , 0.189] , [ 0.349 , 0.686 , 0.168] ,[ 0.272 , 0.534 , 0.131]])
