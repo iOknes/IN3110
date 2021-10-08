@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import os, sys, timeit
-from cv2 import imread, imwrite, resize, INTER_AREA
+import numpy as np
+from cv2 import imread, imwrite, resize, cvtColor, INTER_AREA, COLOR_BGR2RGB, COLOR_RGB2BGR
 from argparse import ArgumentParser
 
 from instapy import grayscale_filter, sepia_filter
@@ -11,7 +12,7 @@ if __name__ == "__main__":
     ap.add_argument("-f", "--file", action='store', required=True, help="Filename for image to apply filter to")
     ap.add_argument("-g", "--gray", action='store_true', help="Convert image to grayscale")
     ap.add_argument("-se", "--sepia", action='store_true', help="Convert image to sepia")
-    ap.add_argument("-sl", "--sepia-level", action='store', default=1, choices=range(0, 1), type=float, help="Select the level of sepia effect to apply")
+    ap.add_argument("-sl", "--sepia-level", action='store', default=1, type=float, help="Select the level of sepia effect to apply")
     ap.add_argument("-sc", "--scale", action='store', default=1, type=float, help="Factor by which to scale the image")
     ap.add_argument("-i", "--implement", action='store', default='numpy', choices=['python', 'numpy', 'numba'], help="Select the implementation to use for filters [python, numpy, numba]")
     ap.add_argument("-o", "--out", action='store', required=True, help="Filename for output")
@@ -28,6 +29,7 @@ if __name__ == "__main__":
         raise FileNotFoundError(f"File {args.file} not succesfully read by Open-CV")
     dim = (width, height)
     img = resize(img, dim, interpolation = INTER_AREA)
+    img = cvtColor(img, COLOR_BGR2RGB)
 
     if args.gray:
         img = grayscale_filter(img, implementation=args.implement)
@@ -36,7 +38,9 @@ if __name__ == "__main__":
     elif not (args.gray + args.sepia):
         raise RuntimeError("A filter must be specified! Please use either --gray or --sepia")
 
-    imwrite(args.out, img)
+    img = img.astype("uint8") if isinstance(img, np.ndarray) else np.array(img, dtype=("uint8"))
+
+    imwrite(args.out, cvtColor(img, COLOR_RGB2BGR))
 
     if args.runtime:
         selected_filter = grayscale_filter if args.gray else sepia_filter
