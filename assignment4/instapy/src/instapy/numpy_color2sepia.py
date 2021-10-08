@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 from timeit import timeit
 
-from .python_color2sepia import sepia_filter as python_sepiafilter
+from .python_color2sepia import sepia_filter as python_sepia_filter
 
 # The matrix for creating a sepia verison of an image, in RGB format
 sepia_matrix = np.array([[ 0.393 , 0.769 , 0.189] , [ 0.349 , 0.686 , 0.168] ,[ 0.272 , 0.534 , 0.131]])
