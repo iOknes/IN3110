@@ -3,19 +3,24 @@ import numpy as np
 from numba import jit
 from timeit import timeit
 
-import python_color2sepia, numpy_color2sepia
+from .python_color2sepia import sepia_filter as python_sepia_filter
+from .numpy_color2sepia import sepia_filter as numpy_sepia_filter
 
 """
-Create a grayscale image from a 3 dimensional iterable of RGB values
+Create a sepia image from a 3 dimensional iterable of RGB values using pure
+Python, but JIT-compiled with Numba
 Arguments:
 image: 3D array- or list-like of shape (height, width, colour_channel)
 
 Returns:
-2D list of shape (height, width) containing grayscale values for the image
+3D list of same shape as "image" argument containing sepia values for the image
 """
 @jit(nopython=True)
-def sepia_filter(image):
+def sepia_filter(image, level=1):
+    # The matrix for creating a sepia verison of an image, in RGB format
+    # Moved inside the function as Numba does not support global lists
     sepia_matrix = [[ 0.393 , 0.769 , 0.189] , [ 0.349 , 0.686 , 0.168] ,[ 0.272 , 0.534 , 0.131]]
+    local_sm = [[(1 - level) + level * sepia_matrix[j][i] for i in range(3)] for j in range(3)]
     output = [[[0,0,0] for j in range(len(image[0]))].copy() for i in range(len(image))]
     
     for h, W in enumerate(image):
@@ -39,8 +44,8 @@ if __name__ == "__main__":
     # Time the function using rain.jpg
     n = 3
     avg_time = timeit(lambda: sepia_filter(image), number=n) / n
-    avg_time_numpy = timeit(lambda: numpy_color2sepia.sepia_filter(image), number=n) / n
-    avg_time_python = timeit(lambda: python_color2sepia.sepia_filter(image), number=n) / n
+    avg_time_numpy = timeit(lambda: numpy_sepia_filter(image), number=n) / n
+    avg_time_python = timeit(lambda: python_sepia_filter(image), number=n) / n
 
     # Print nicely formatted output, ready to be written to the report file
     print("Timing: python_color2gray")
