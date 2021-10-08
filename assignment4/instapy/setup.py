@@ -22,4 +22,5 @@ setup(
     package_dir={"": "src"},
     packages=find_packages(where="src"),
     python_requires=">=3.6",
+    install_requires=['opencv-python', 'numpy', 'numba'],
 )

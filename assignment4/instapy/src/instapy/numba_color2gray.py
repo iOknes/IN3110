@@ -3,7 +3,8 @@ import numpy as np
 from numba import jit
 from timeit import timeit
 
-import python_color2gray, numpy_color2gray
+from .python_color2gray import grayscale_filter as python_grayscale_filter
+from .numpy_color2gray import grayscale_filter as numpy_grayscale_filter
 
 """
 Create a grayscale image from a 3 dimensional iterable of RGB values using pure
@@ -39,8 +40,8 @@ if __name__ == "__main__":
     # Time the function using rain.jpg
     n = 3
     avg_time = timeit(lambda: grayscale_filter(image), number=n) / n
-    avg_time_numpy = timeit(lambda: numpy_color2gray.grayscale_filter(image), number=n) / n
-    avg_time_python = timeit(lambda: python_color2gray.grayscale_filter(image), number=n) / n
+    avg_time_numpy = timeit(lambda: numpy_grayscale_filter(image), number=n) / n
+    avg_time_python = timeit(lambda: python_grayscale_filter(image), number=n) / n
 
     # Print nicely formatted output, ready to be written to the report file
     print("Timing: numba_color2gray")
