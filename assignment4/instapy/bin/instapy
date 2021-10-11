@@ -43,6 +43,7 @@ if __name__ == "__main__":
     imwrite(args.out, cvtColor(img, COLOR_RGB2BGR))
 
     if args.runtime:
+        img = imread(args.file)
         selected_filter = grayscale_filter if args.gray else sepia_filter
         time = timeit.timeit(lambda: grayscale_filter(img, implementation=args.implement), number=3)
         runtime = time / 3
