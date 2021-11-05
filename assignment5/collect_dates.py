@@ -1,4 +1,7 @@
 import re
+from requesting_urls import get_html
+
+from filter_urls import find_urls
 
 jan = r"\b[jJ]an(?:uary)?\b"
 feb = r"\b[fF]eb(?:ruary)?\b"
@@ -69,4 +72,17 @@ def find_dates(html_string , output=None):
 
     results.sort()
 
+    if output:
+        output = output if output[-4:] == ".txt" else output + ".txt"
+        with open(output, 'w') as outfile:
+            outfile.write('\n'.join(results))
+
     return results
+
+if __name__ == "__main__":
+    html = get_html("https://en.wikipedia.org/wiki/J._K._Rowling")
+    find_dates(html, output="jkrowling")
+    html = get_html("https://en.wikipedia.org/wiki/Richard_Feynman")
+    find_dates(html, output="richardfeynman")
+    html = get_html("https://en.wikipedia.org/wiki/Hans_Rosling")
+    find_dates(html, output="hansrosling")
