@@ -14,7 +14,7 @@ def find_urls(html_string: str, base_url=None, output=None) -> list:
         output = output if output[-4:] == ".txt" else output + ".txt"
         with open(output, 'w') as outfile:
             outfile.write('\n'.join(urls_list))
-    return urls_list
+    return list(set(urls_list))
 
 def find_articles(html_string: str, output=None) -> list:
     article_url_list = []
@@ -25,7 +25,7 @@ def find_articles(html_string: str, output=None) -> list:
         output = output if output[-4:] == ".txt" else output + ".txt"
         with open(output, 'w') as outfile:
             outfile.write('\n'.join(article_url_list))
-    return article_url_list
+    return list(set(article_url_list))
 
 def test_find_urls():
     html = """
@@ -35,10 +35,11 @@ def test_find_urls():
     <a href="https://example.com">absolute URL</a>
     """
     urls = find_urls(html, base_url="https://en.wikipedia.org")
+    urls.sort()
     assert urls == [
         "https://en.wikipedia.org/relative/path", 
-        "https://other.host/same-protocol",
-        "https://example.com", ]
+        "https://example.com",
+        "https://other.host/same-protocol",]
 
 if __name__ =="__main__":
     base_url = "https://en.wikipedia.org"
