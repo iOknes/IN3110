@@ -24,6 +24,8 @@ def extract_events(url: str) -> list:
         items = [i.get_text().strip() for i in row.find_all("td", {"align":"right"})]
         if len(items) > 1:
             date = items[0]
+            # Remove everything before ']', removing the [nb xxx] parts
+            date = date[date.find(']')+1:]
             # If the two right aligned items are not neighbors, store the item between them as the venue
             if (right_aligneds := row.find_all("td", {"align":"right"}))[0].find_next_sibling("td") != right_aligneds[1]:
                 venue = row.find("span", {"class":"flagicon"}).find_next_sibling().get_text()
