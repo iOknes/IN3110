@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 import requests as req
+import os
 
 def extract_events(url: str) -> list:
     disciplines = {
@@ -31,7 +32,24 @@ def extract_events(url: str) -> list:
 
     return events
 
+def create_betting_slip(events , save_as):
+    """Saves a markdown format betting slip to the location
+    ’./datetime_filter/<save_as >.md’. Args:
+    events (list): takes a list of 3-tuples containing date , venue and
+    type for each event.
+    save_as (string): filename to save the markdown
+    betting slip as. """
+    # ensure directory exists
+    os.makedirs("datetime_filter", exist_ok=True)
+    with open(f"./datetime_filter/{save_as}.md", "w") as out_file: 
+        out_file.write(f"# BETTING SLIP ({save_as})\n\nName:\n\n")
+        out_file.write("Date | Venue | Discipline | Who wins?\n")
+        out_file.write(" --- | --- | --- | --- \n")
+        for e in events:
+            date, venue, type = e
+            out_file.write(f"{date} | {venue} | {type} | \n")
+
 if __name__ == "__main__":
     url = "https://en.wikipedia.org/wiki/2020%E2%80%9321_FIS_Alpine_Ski_World_Cup"
     events = extract_events(url)
-    print(events)
+    create_betting_slip(events, save_as="betting_slip_empty")
