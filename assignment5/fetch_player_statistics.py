@@ -16,6 +16,6 @@ if __name__ == "__main__":
     soup = BeautifulSoup(html, "html.parser")
     table = soup.find("span", {"id":"Bracket"}).parent.find_next_sibling("table")
     
-    td = table.find_all("td")#, {"background-color":"rgb(135, 206, 250)"})
+    td = table.find_all("td")
 
     print(extract_url(str(table)))
