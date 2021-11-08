@@ -27,13 +27,14 @@ def extract_player(url):
     roster = roster.parent.find_next_sibling("table").tbody.table
     # From index 1 to remove header. Wouldn't allow to search only <tbody>
     players = roster.find_all("tr")[1:]
-    #players = [len(player.find_all("td")) for player in players]
+    # Get the links from the column of names
     players = [player.find_all("td")[2].a for player in players]
+    # Make a list of tuples with (name, url)
     players = [(player.text, base_url + player["href"]) for player in players]
-    #players = [player.find_all("td")[2].text for player in players]
-    # Strip tailing ()
-    #players = [i[:i.find('(')].strip() for i in players]
     return players
+
+def extract_player_statistics(player_url):
+    pass
 
 if __name__ == "__main__":
     url = "https://en.wikipedia.org/wiki/2021_NBA_playoffs"
@@ -54,7 +55,5 @@ if __name__ == "__main__":
 
     table_html = str(table)
     teams = extract_url(table_html)
-    #print(type(teams[0]))
-    #extract_player(teams[0])
     players = extract_player(teams[0])
-    print(players)
+    #print(players)
