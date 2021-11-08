@@ -8,9 +8,13 @@ def extract_url(html: str) -> list:
     cells = soup.find_all("a")
     teams = list(set([cell["href"] for cell in cells if cell["href"][:21] == "/wiki/2020%E2%80%9321"]))
     teams = ["https://en.wikipedia.org" + team if team[0] == '/' else team for team in teams]
+    """"
+    This section is here if you'd rather have the main article about the team,
+    not the specific season
     teams = [BeautifulSoup(get_html(team), "html.parser") for team in teams]
     teams = [team.find("span", {"class":"fn org"}).a["href"] for team in teams]
     teams = ["https://en.wikipedia.org" + team if team[0] == '/' else team for team in teams]
+    """
     return teams
 
 if __name__ == "__main__":
