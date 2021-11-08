@@ -35,22 +35,30 @@ def extract_player(url):
     return players
 
 def extract_player_statistics(player_url):
+    dict = {}
     html = get_html(player_url)
     soup = BeautifulSoup(html, "html.parser")
-    regular_season = soup.find("span", {"id":"Regular_season"}).parent
+    regular_season = soup.find("span", {"id":"Regular_season"})
+    if regular_season:
+        regular_season = regular_season.parent
+    else:
+        return None
     table = regular_season.find_next_sibling("table").tbody.find_all("tr")
-    season = [i for i in table if len(i.find_all("td")) > 0 and i.find_all("td")[0].text.strip() == "2020–21"][0]
+    season = [i for i in table if len(i.find_all("td")) > 0 and i.find_all("td")[0].text.strip() == "2020–21"]
+    # If the player does not have stats for the 2020-21 season, return 0s
     header = table[0].find_all("th")
-    season_21 = season.find_all("td")
-    dict = {}
-    for i, j in zip(header, season_21):
-        if i.text.strip() not in ["Year", "Team"]:
-            dict[i.text.strip()] = float(j.text.strip())
-        else:
-            dict[i.text.strip()] = j.text.strip()
-    #print(header)
-    #print(len(header), len(season_21))
-    
+    if len(season) > 0:
+        season = season[0]
+        season_21 = season.find_all("td")
+        for i, j in zip(header, season_21):
+            try:
+                dict[i.text.strip()] = float(j.text.strip())
+            except ValueError:
+                dict[i.text.strip()] = j.text.strip()
+    else:
+        for i in header:
+            dict[i] = 0
+
     return dict
 
 if __name__ == "__main__":
@@ -72,6 +80,11 @@ if __name__ == "__main__":
 
     table_html = str(table)
     teams = extract_url(table_html)
-    players = extract_player(teams[0])
-    statistics = extract_player_statistics(players[0][1])
-    print(statistics)
+    #players = extract_player(teams[0])
+    players = [extract_player(team) for team in teams]
+    for i, u in enumerate(players):
+        for j, v in enumerate(u):
+            print("Fetching: ", v[0])
+            players[i][j] = extract_player_statistics(v[1])
+    for i, val in enumerate(players):
+        pass
