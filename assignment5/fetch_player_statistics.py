@@ -1,3 +1,4 @@
+from os import stat
 import re
 
 from bs4 import BeautifulSoup
@@ -34,7 +35,23 @@ def extract_player(url):
     return players
 
 def extract_player_statistics(player_url):
-    pass
+    html = get_html(player_url)
+    soup = BeautifulSoup(html, "html.parser")
+    regular_season = soup.find("span", {"id":"Regular_season"}).parent
+    table = regular_season.find_next_sibling("table").tbody.find_all("tr")
+    season = [i for i in table if len(i.find_all("td")) > 0 and i.find_all("td")[0].text.strip() == "2020–21"][0]
+    header = table[0].find_all("th")
+    season_21 = season.find_all("td")
+    dict = {}
+    for i, j in zip(header, season_21):
+        if i.text.strip() not in ["Year", "Team"]:
+            dict[i.text.strip()] = float(j.text.strip())
+        else:
+            dict[i.text.strip()] = j.text.strip()
+    #print(header)
+    #print(len(header), len(season_21))
+    
+    return dict
 
 if __name__ == "__main__":
     url = "https://en.wikipedia.org/wiki/2021_NBA_playoffs"
@@ -56,4 +73,5 @@ if __name__ == "__main__":
     table_html = str(table)
     teams = extract_url(table_html)
     players = extract_player(teams[0])
-    #print(players)
+    statistics = extract_player_statistics(players[0][1])
+    print(statistics)
