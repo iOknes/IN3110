@@ -16,6 +16,15 @@ if __name__ == "__main__":
     soup = BeautifulSoup(html, "html.parser")
     table = soup.find("span", {"id":"Bracket"}).parent.find_next_sibling("table")
     
-    td = table.find_all("td")
+    cells = table.find_all("td")
+
+    """
+    The conference semifinalists are all teams that have at some point won a 
+    round. Thus, by filter away all teams that never appear in bold, we get the 
+    conference semifinalists. This approach could work for getting the  
+    finalists too, but then requiering a ceratin number of occurences.
+    """
+    semi_finalists = [cell for cell in cells if cell.b]
+    semi_finalists = list(set([cell.a["href"] for cell in semi_finalists if cell.a and cell.a["href"][:10] == "/wiki/2020"]))
 
     print(extract_url(str(table)))
