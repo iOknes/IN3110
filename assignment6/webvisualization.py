@@ -75,6 +75,13 @@ def add_country(request: Request, countries = Form(...)):
     )
 
 
+@app.get("/reset_plot")
+def reset_plot(request: Request):
+    global plot_countries
+    plot_countries = []
+    return plot_reported_cases_per_million_html(request=request)
+
+
 def main():
     """Called when run as a script
 
