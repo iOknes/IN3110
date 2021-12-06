@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .error {
+        color: red;
+    }
+    .navbar {
+      display: flex;
+      flex-direction: row;
+    }
+    a {
+      padding: 10px;
+      font-family:Arial, Helvetica, sans-serif;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-lite@4.8.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-embed@6"></script>
+</head>
+<body>
+  <!-- Add Navigation Bar. -->
+  <div class="topnav">
+    <a class="active" href="/" style="background-color: darkblue;">Home </a>
+    <a href="/docs" style="background-color: lightskyblue; color: black;">FastAPI Docs </a>
+    <a href="/help" style="background-color: gray;">Help </a>
+  </div>
+  <br>
+    <h1>Welcome to the Covid-19 plotting help page</h1>
+    <h2>Adding countries</h2>
+    <p>
+        You can add countries by selecting a country from the drop-down menu, and clicking the add 
+        button. When you add a country, the default selection of the six countries with the highest
+        rate of new cases will be removed.
+        <br>
+        You cannot remove a country, but the plot can be reset using the reset button.
+    </p>
+    <h2>Setting the timeframe</h2>
+    <p>
+        The timeframe can be set using the date selectors at the top of the page. The new selected 
+        timeframe will be applied once a new country is added and the plot is regenerated. Once the
+        plot is reset, the timeframe will also be reset.
+    </p>
+    <h2>Creating the plots</h2>
+    <p>
+        
+    </p>
+</body>

@@ -54,13 +54,25 @@ def plot_reported_cases_per_million_html(request: Request):
         },
     )
 
+
+@app.get("/help")
+def plot_reported_cases_per_million_html(request: Request):
+    """
+    Route to help page
+    """
+    return templates.TemplateResponse(
+        "help.html",
+        {
+            "request": request
+        },
+    )
+
+
 @app.get("/plot_reported_cases_per_million.json")
 def plot_reported_cases_per_million_json(countries: Optional[str] = None,
     start: Optional[str] = None, end: Optional[str] = None):
     """Return json chart from altair"""
-    print("Calling .json file")
     countries = plot_countries if len(plot_countries) > 0 else countries
-    print(start, end)
     fig = plot_reported_cases_per_million(countries, start, end)
     return fig.to_dict()
 
