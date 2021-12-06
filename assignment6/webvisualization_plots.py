@@ -92,16 +92,13 @@ def plot_reported_cases_per_million(countries=None, start=None, end=None):
     # choose data column to be extracted
     columns = ["new_cases_per_million"]
     # create dataframe
-    if countries:
-        cases_df = get_data_from_csv(columns, countries)
-    else:
-        cases_df = get_data_from_csv(columns, ["Norway", "Sweden", "Denmark", "United Kingdom"])
+    cases_df = get_data_from_csv(columns, countries, start, end)
 
     # Note: when you want to plot all countries simultaneously while enabling checkboxes, you might need to disable altairs max row limit by commenting in the following line
     # alt.data_transformers.disable_max_rows()
 
     chart = (
-        alt.Chart(cases_df, title="YOUR_TITLE")
+        alt.Chart(cases_df, title="New cases per million per country")
         .mark_line()
         .encode(
             x=alt.X(
