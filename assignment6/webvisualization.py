@@ -1,10 +1,23 @@
 import altair as alt
+import pandas as pd
 
-from fastapi import FastAPI, Request
+from typing import Optional
+from fastapi import FastAPI, Request, Form
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from webvisualization_plots import plot_reported_cases_per_million
+
+plot_countries = []
+
+def generate_dropdown_from_csv():
+    """Generate HTML drop down menu of all countries from the csv file"""
+    df = pd.read_csv("owid-covid-data.csv")
+    countries = set(df["location"])
+    countries = countries - set(plot_countries)
+    countries = list(countries)
+    countries.sort()
+    return countries
 
 # create app variable (FastAPI instance)
 app = FastAPI()
@@ -35,17 +48,31 @@ def plot_reported_cases_per_million_html(request: Request):
         "plot_reported_cases_per_million.html",
         {
             "request": request,
-            # further template inputs here
+            "countries": generate_dropdown_from_csv(),
         },
     )
 
-
 @app.get("/plot_reported_cases_per_million.json")
-def plot_reported_cases_per_million_json():
+def plot_reported_cases_per_million_json(countries: Optional[str] = None,
+    start: Optional[str] = None, end: Optional[str] = None):
     """Return json chart from altair"""
-    chart = plot_reported_cases_per_million()
-    print(type(chart))
-    return chart.to_dict()
+    countries = plot_countries if len(plot_countries) > 0 else countries
+    print(countries)
+    fig = plot_reported_cases_per_million(countries, start, end)
+    return fig.to_dict()
+
+
+@app.post("/add_country",)
+def add_country(request: Request, countries = Form(...)):
+    plot_countries.append(countries)
+    #plot_reported_cases_per_million_json(plot_countries)
+    return templates.TemplateResponse(
+        "plot_reported_cases_per_million.html",
+        {
+            "request": request,
+            "countries": generate_dropdown_from_csv(),
+        },
+    )
 
 
 def main():

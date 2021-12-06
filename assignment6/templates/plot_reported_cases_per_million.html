@@ -11,11 +11,21 @@
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-embed@6"></script>
 </head>
 <body>
+  <div id="country-selector">
+    <form action="/add_country" method="post">
+      <select name="countries" id="countries">
+        {% for country in countries %}
+          <option value="{{ country }}">{{ country }}</option>
+        {% endfor %}
+      </select>
+      <input type="submit" value="Add country">
+    </form>
+  </div>
   <div id="vis"></div>
   <script>
     (async function(vegaEmbed) {
 
-      var response = await fetch("plot_reported_cases_per_million.json");
+      var response = await fetch("plot_reported_cases_per_million.json {{ plot_countries }}");
       var spec = await response.json();
 
       var embedOpt = {"mode": "vega-lite"};
