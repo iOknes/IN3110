@@ -2,7 +2,7 @@ import altair as alt
 import pandas as pd
 
 from typing import Optional
-from fastapi import FastAPI, Request, Form
+from fastapi import FastAPI, Request, Form, Depends
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -49,6 +49,8 @@ def plot_reported_cases_per_million_html(request: Request):
         {
             "request": request,
             "countries": generate_dropdown_from_csv(),
+            "start": None,
+            "end": None,
         },
     )
 
@@ -56,21 +58,25 @@ def plot_reported_cases_per_million_html(request: Request):
 def plot_reported_cases_per_million_json(countries: Optional[str] = None,
     start: Optional[str] = None, end: Optional[str] = None):
     """Return json chart from altair"""
+    print("Calling .json file")
     countries = plot_countries if len(plot_countries) > 0 else countries
-    print(countries)
+    print(start, end)
     fig = plot_reported_cases_per_million(countries, start, end)
     return fig.to_dict()
 
 
 @app.post("/add_country",)
-def add_country(request: Request, countries = Form(...)):
+def add_country(request: Request, countries = Form(...), start = Form(None), end = Form(None)):
     plot_countries.append(countries)
+    #print(start, end)
     #plot_reported_cases_per_million_json(plot_countries)
     return templates.TemplateResponse(
         "plot_reported_cases_per_million.html",
         {
             "request": request,
             "countries": generate_dropdown_from_csv(),
+            "start": start,
+            "end": end,
         },
     )
 

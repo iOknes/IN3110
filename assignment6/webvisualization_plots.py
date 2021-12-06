@@ -89,6 +89,8 @@ def plot_reported_cases_per_million(countries=None, start=None, end=None):
         altair Chart of number of reported covid-19 cases over time.
     """
     
+    start = None if start == "None" else start
+    end = None if end == "None" else end
     # choose data column to be extracted
     columns = ["new_cases_per_million"]
     # create dataframe
