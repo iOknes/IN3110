@@ -5,12 +5,29 @@
     .error {
         color: red;
     }
+    .navbar {
+      display: flex;
+      flex-direction: row;
+    }
+    a {
+      padding: 10px;
+      font-family:Arial, Helvetica, sans-serif;
+      color: white;
+      text-decoration: none;
+    }
   </style>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega@5"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-lite@4.8.1"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-embed@6"></script>
 </head>
 <body>
+  <!-- Add Navigation Bar. -->
+  <div class="topnav">
+    <a class="active" href="/" style="background-color: darkblue;">Home </a>
+    <a href="/docs" style="background-color: lightskyblue; color: black;">FastAPI Docs </a>
+    <a href="/help" style="background-color: gray;">Help </a>
+  </div>
+  <br>
   <div id="country-selector">
     <form action="/add_country" method="post">
       <select name="countries" id="countries">
